@@ -1,4 +1,4 @@
-# Order Service (order-svc)
+# Order Service
 
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.x-brightgreen.svg)](https://spring.io/projects/spring-boot)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2.x-purple.svg)](https://kotlinlang.org/)
@@ -20,32 +20,9 @@ management while publishing domain events for other services to consume.
 - **Event Publishing**: Emit domain events for order state changes
 - **Order Queries**: Provide order information to clients
 
-## 🏗️ Architecture
+## 🏗️ Layered Architecture
 
-### Layered Architecture
-
-```
-┌─────────────────────────────────────┐
-│      Presentation Layer             │
-│   (REST Controllers, DTOs)          │
-└──────────────┬──────────────────────┘
-               │
-┌──────────────▼──────────────────────┐
-│      Application Layer              │
-│  (Use Cases, Command/Query Handlers)│
-└──────────────┬──────────────────────┘
-               │
-┌──────────────▼──────────────────────┐
-│        Domain Layer                 │
-│    (Aggregates, Entities,           |
-|     Value Objectss, Events)         │
-└──────────────┬──────────────────────┘
-               │
-┌──────────────▼──────────────────────┐
-│     Infrastructure Layer            │
-│  (Repositories, Event Publishers)   │
-└─────────────────────────────────────┘
-```
+![Layered Architecture](docs/diagrams/generated/layered-architecture.png)
 
 ## 📦 Domain Modeling:
 
@@ -55,8 +32,8 @@ strictly enforced and the domain remains clean.
 ### Aggregates
 
 The **Order Aggregate** is the fundamental consistency boundary. It groups related entities and value objects to
-enforce business rules with every change. The `Order` entity is the **Aggregate Root**, providing the only way to
-modify anything within its boundary (like adding an `OrderLine`).
+enforce business rules (invariants) with every change. The `Order` entity is the **Aggregate Root**, providing the
+only way to modify anything within its boundary (like adding an `OrderLine`).
 
 * **Example:** The `Order` aggregate must enforce the invariant that the `totalAmount` equals the sum of all item
 prices. Business methods like `confirm()` or `cancel()` ensure the order lifecycle transitions are valid.
@@ -74,6 +51,16 @@ and are used across the domain to represent common concepts reliably.
 
 * **Examples:** `Money` (combining amount and currency), `Address` (used for both shipping and billing),
 and `OrderNumber` (the unique, human-readable identifier).
+
+
+### Domain Services
+
+**Domain Services** are used for operations that involve significant domain logic but do not naturally belong to a
+specific Entity or Value Object, often requiring coordination between multiple Aggregates or external resources. They
+represent actions that are central to the domain but are fundamentally stateless.
+
+* **Example:** A `PricingService` is a Domain Service responsible for calculating complex pricing rules, discounts, or
+tax, which require access to configuration data that is external to the `Order` aggregate itself.
 
 ### Domain Events
 
