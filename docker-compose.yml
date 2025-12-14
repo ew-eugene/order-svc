@@ -83,45 +83,39 @@ services:
     # Application Services
     # ==========================================
 
-    # Order Service
-#    order-svc:
-#        build:
-#            context: .
-#            dockerfile: Dockerfile.dev
-#        container_name: order-svc
-#        depends_on:
-#            order-db:
-#                condition: service_healthy
-#            kafka:
-#                condition: service_healthy
-#        ports:
-#            - "8080:8080"
-#        volumes:
-#            - ./order-svc:/app
-#        environment:
-#            # Database
-#            SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/order_db
-#            SPRING_DATASOURCE_USERNAME: postgres
-#            SPRING_DATASOURCE_PASSWORD: postgres
-#
-#            # Kafka
-#            SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
-#
-#            # Application
-#            SPRING_PROFILES_ACTIVE: docker
-#            SERVER_PORT: 8080
-#
-#            # JVM
-#            JAVA_OPTS: >
-#                -XX:+UseContainerSupport
-#                -XX:MaxRAMPercentage=75.0
-#                -XX:InitialRAMPercentage=50.0
-#                -Djava.security.egd=file:/dev/./urandom
-#        networks:
-#            - microservices-network
-#        restart: unless-stopped
+    order-svc:
+        build: .
+        container_name: order-svc
+        depends_on:
+            order-db:
+                condition: service_healthy
+            kafka:
+                condition: service_healthy
+        ports:
+            - "8081:8080"
+        environment:
+            # Database
+            SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/order_db
+            SPRING_DATASOURCE_USERNAME: postgres
+            SPRING_DATASOURCE_PASSWORD: postgres
+
+            # Kafka
+            SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+
+            # Application
+            SPRING_PROFILES_ACTIVE: docker
+
+            # JVM
+            JAVA_OPTS: >
+                -XX:+UseContainerSupport
+                -XX:MaxRAMPercentage=75.0
+                -XX:InitialRAMPercentage=50.0
+                -Djava.security.egd=file:/dev/./urandom
+        networks:
+            - microservices-network
+        restart: unless-stopped
 #        healthcheck:
-#            test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/actuator/health"]
+#            test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8081/actuator/health"]
 #            interval: 30s
 #            timeout: 10s
 #            retries: 3

@@ -1,32 +1,57 @@
-FROM gradle:9.2-jdk21 AS build
+FROM gradle:9.2-jdk21 AS builder
 
+# Set working directory
 WORKDIR /app
 
-COPY build.gradle.kts ./
+# Copy Gradle wrapper and configuration files
+COPY gradle gradle
+COPY gradlew .
+COPY settings.gradle.kts .
+COPY build.gradle.kts .
 
-RUN gradle dependencies --no-daemon || return 0
+# Download dependencies (cached layer)
+RUN ./gradlew dependencies --no-daemon || true
 
+# Copy source code
 COPY src src
 
-RUN gradle bootJar --no-daemon
+# Build the application
+RUN ./gradlew clean build -x test --no-daemon
 
+# Extract the built jar name dynamically
+RUN ls -la build/libs/
+
+# Stage 2: Create the runtime image
 FROM eclipse-temurin:21-jre-alpine
 
+# Create a non-root user for security
+RUN addgroup -S spring && adduser -S spring -G spring
+
+# Set working directory
 WORKDIR /app
 
-RUN addgroup -S spring && adduser -S spring -G spring
+# Copy the jar from builder stage
+COPY --from=builder /app/build/libs/*.jar app.jar
+
+# Change ownership to non-root user
+RUN chown -R spring:spring /app
+
+# Switch to non-root user
 USER spring:spring
 
-COPY --from=build /app/build/libs/*.jar app.jar
+# Expose the application port
+EXPOSE 8081
 
-EXPOSE 8080
+# Health check
+HEALTHCHECK --interval=30s --timeout=3s --start-period=60s --retries=3 \
+  CMD wget --no-verbose --tries=1 --spider http://localhost:8081/actuator/health || exit 1
 
-HEALTHCHECK --interval=30s --timeout=3s --start-period=40s --retries=3 \
-  CMD wget --no-verbose --tries=1 --spider http://localhost:8080/actuator/health || exit 1
+# Set JVM options for production
+ENV JAVA_OPTS="-XX:+UseContainerSupport \
+               -XX:MaxRAMPercentage=75.0 \
+               -XX:+UseG1GC \
+               -XX:+UseStringDeduplication \
+               -Djava.security.egd=file:/dev/./urandom"
 
-# JVM options for containerized environment
-ENV JAVA_OPTS="-XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 -XX:InitialRAMPercentage=50.0"
-
+# Run the application
 ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
-
-# CMD ["gradle", "bootRun", "--no-daemon"]

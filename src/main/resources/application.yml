@@ -20,12 +20,9 @@ spring:
                 batch.size: 16384
 
     datasource:
-#        url: ${SPRING_DATASOURCE_URL}
-#        username: ${SPRING_DATASOURCE_USER}
-#        password: ${SPRING_DATASOURCE_PASSWORD}
-        url: jdbc:postgresql://localhost:5432/order_db
-        username: postgres
-        password: postgres
+        url: ${SPRING_DATASOURCE_URL}
+        username: ${SPRING_DATASOURCE_USER}
+        password: ${SPRING_DATASOURCE_PASSWORD}
         driver-class-name: org.postgresql.Driver
         hikari:
             maximum-pool-size: 10
@@ -53,7 +50,7 @@ spring:
         clean-disabled: true
 
 server:
-    port: 8081
+    port: 8080
     error:
         include-message: always
         include-binding-errors: always
