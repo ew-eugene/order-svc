@@ -29,7 +29,7 @@ dependencies {
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("org.postgresql:postgresql")
 
-    // implementation("io.github.rodwan-bakkar:shared-kernel:0.1.0")
+    implementation("io.github.rodwan-bakkar:shared-kernel:0.1.1")
 
     // Kafka
     implementation("org.springframework.kafka:spring-kafka")
