@@ -16,9 +16,9 @@ import com.rodwan.order.domain.repositories.CustomerRepository
 import com.rodwan.order.domain.repositories.OrderRepository
 import com.rodwan.order.domain.services.OrderValidationService
 import com.rodwan.order.domain.services.PricingService
-import com.rodwan.order.sharedkernel.domain.events.OrderCancelledEvent
-import com.rodwan.order.sharedkernel.domain.events.OrderItemData
-import com.rodwan.order.sharedkernel.domain.events.OrderPlacedEvent
+import com.rodwan.sharedkernel.domain.events.OrderCancelledEvent
+import com.rodwan.sharedkernel.domain.events.OrderItemData
+import com.rodwan.sharedkernel.domain.events.OrderPlacedEvent
 import com.rodwan.sharedkernel.domain.exceptions.BusinessRuleViolationException
 import com.rodwan.sharedkernel.domain.exceptions.EntityNotFoundException
 import com.rodwan.sharedkernel.domain.exceptions.ValidationException

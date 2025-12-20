@@ -1,6 +1,6 @@
 package com.rodwan.order.domain.events
 
-import com.rodwan.order.sharedkernel.domain.events.DomainEvent
+import com.rodwan.sharedkernel.domain.events.DomainEvent
 import java.time.LocalDateTime
 import java.util.UUID
 

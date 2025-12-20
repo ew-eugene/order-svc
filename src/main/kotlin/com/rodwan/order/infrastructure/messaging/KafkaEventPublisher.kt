@@ -4,9 +4,9 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.rodwan.order.domain.events.EventPublisher
 import com.rodwan.order.domain.events.OrderConfirmedEvent
 import com.rodwan.order.domain.events.OrderShippedEvent
-import com.rodwan.order.sharedkernel.domain.events.DomainEvent
-import com.rodwan.order.sharedkernel.domain.events.OrderCancelledEvent
-import com.rodwan.order.sharedkernel.domain.events.OrderPlacedEvent
+import com.rodwan.sharedkernel.domain.events.DomainEvent
+import com.rodwan.sharedkernel.domain.events.OrderCancelledEvent
+import com.rodwan.sharedkernel.domain.events.OrderPlacedEvent
 import kotlinx.coroutines.future.await
 import org.slf4j.LoggerFactory
 import org.springframework.kafka.core.KafkaTemplate
