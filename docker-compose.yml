@@ -92,7 +92,7 @@ services:
             kafka:
                 condition: service_healthy
         ports:
-            - "8081:8080"
+            - "8082:8082"
         environment:
             # Database
             SPRING_DATASOURCE_URL: jdbc:postgresql://order-db:5432/order_db
@@ -104,6 +104,7 @@ services:
 
             # Application
             SPRING_PROFILES_ACTIVE: docker
+            SERVER_PORT: 8082
 
             # JVM
             JAVA_OPTS: >
