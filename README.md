@@ -69,3 +69,21 @@ state change to notify other Bounded Contexts or parts of the application.
 
 * **Examples:** The `OrderPlacedEvent` is published when the `Order` is placed, signaling the Shipment context to
 start its respective process (creating a shipment).
+
+## 🧑‍💻 Local Development
+
+For active development, you can run the service directly in IntelliJ on **port 8081**:
+
+```bash
+# Clone the repository
+git clone https://github.com/Rodwan-Bakkar/order-svc.git
+cd order-svc
+# Start only infrastructure (no order-svc container)
+docker-compose up -d order-db kafka zookeeper kafka-ui
+```
+
+Then in **IntelliJ IDEA**:
+
+1. Open `order-svc` project
+2. Run the application
+3. Access at: http://localhost:8081
