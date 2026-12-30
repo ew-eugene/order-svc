@@ -34,6 +34,7 @@ class OrderEntity(
         AttributeOverride(name = "state", column = Column(name = "shipping_address_state")),
         AttributeOverride(name = "country", column = Column(name = "shipping_address_country")),
         AttributeOverride(name = "postalCode", column = Column(name = "shipping_address_postal_code")),
+        AttributeOverride(name = "apartmentNumber", column = Column(name = "shipping_address_apartment_number")),
     )
     val shippingAddress: AddressEmbeddable,
     @Embedded
@@ -43,6 +44,7 @@ class OrderEntity(
         AttributeOverride(name = "state", column = Column(name = "billing_address_state")),
         AttributeOverride(name = "country", column = Column(name = "billing_address_country")),
         AttributeOverride(name = "postalCode", column = Column(name = "billing_address_postal_code")),
+        AttributeOverride(name = "apartmentNumber", column = Column(name = "billing_address_apartment_number")),
     )
     val billingAddress: AddressEmbeddable,
     @OneToMany(mappedBy = "order", cascade = [CascadeType.ALL], orphanRemoval = true)
@@ -69,6 +71,7 @@ data class AddressEmbeddable(
     val state: String,
     val country: String,
     val postalCode: String,
+    val apartmentNumber: String? = null,
 )
 
 @Embeddable

@@ -28,6 +28,7 @@ class CustomerMapper {
             state = dto.state,
             country = dto.country,
             postalCode = dto.postalCode,
+            apartmentNumber = dto.apartmentNumber?.takeIf { it.isNotBlank() },
         )
 
     private fun toAddressDto(address: Address): AddressDto =
@@ -37,5 +38,6 @@ class CustomerMapper {
             state = address.state,
             country = address.country,
             postalCode = address.postalCode,
+            apartmentNumber = address.apartmentNumber,
         )
 }
