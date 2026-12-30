@@ -30,6 +30,10 @@ class CustomerEntity(
         AttributeOverride(name = "state", column = Column(name = "default_shipping_address_state")),
         AttributeOverride(name = "country", column = Column(name = "default_shipping_address_country")),
         AttributeOverride(name = "postalCode", column = Column(name = "default_shipping_address_postal_code")),
+        AttributeOverride(
+            name = "apartmentNumber",
+            column = Column(name = "default_shipping_address_apartment_number"),
+        ),
     )
     var defaultShippingAddress: AddressEmbeddable? = null,
     @Embedded
@@ -39,6 +43,7 @@ class CustomerEntity(
         AttributeOverride(name = "state", column = Column(name = "default_billing_address_state")),
         AttributeOverride(name = "country", column = Column(name = "default_billing_address_country")),
         AttributeOverride(name = "postalCode", column = Column(name = "default_billing_address_postal_code")),
+        AttributeOverride(name = "apartmentNumber", column = Column(name = "default_billing_address_apartment_number")),
     )
     var defaultBillingAddress: AddressEmbeddable? = null,
     @Column(nullable = false)

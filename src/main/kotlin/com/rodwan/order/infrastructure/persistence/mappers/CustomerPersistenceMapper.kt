@@ -42,6 +42,7 @@ class CustomerPersistenceMapper {
             state = address.state,
             country = address.country,
             postalCode = address.postalCode,
+            apartmentNumber = address.apartmentNumber,
         )
 
     private fun toAddress(embeddable: AddressEmbeddable): Address =
@@ -51,5 +52,6 @@ class CustomerPersistenceMapper {
             state = embeddable.state,
             country = embeddable.country,
             postalCode = embeddable.postalCode,
+            apartmentNumber = embeddable.apartmentNumber,
         )
 }

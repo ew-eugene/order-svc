@@ -96,6 +96,7 @@ class OrderPersistenceMapper {
             state = address.state,
             country = address.country,
             postalCode = address.postalCode,
+            apartmentNumber = address.apartmentNumber,
         )
 
     private fun toAddress(embeddable: AddressEmbeddable): Address =
@@ -105,6 +106,7 @@ class OrderPersistenceMapper {
             state = embeddable.state,
             country = embeddable.country,
             postalCode = embeddable.postalCode,
+            apartmentNumber = embeddable.apartmentNumber,
         )
 
     private fun toPaymentInfoEmbeddable(paymentInfo: PaymentInfo): PaymentInfoEmbeddable =
